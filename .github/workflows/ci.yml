@@ -1,0 +1,28 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Parse the host half
+        run: node --check lib/host.js
+      - name: Parse the browser half
+        run: node --check lib/client.js
+      - name: Browser half against a stub loader
+        run: node test/client-smoke.mjs
+      - name: PowerShell helper parses
+        shell: pwsh
+        run: |
+          $null = [scriptblock]::Create((Get-Content -Raw lib/bounty.ps1))
+          $null = [scriptblock]::Create((Get-Content -Raw lib/wininfo.ps1))
+          $null = [scriptblock]::Create((Get-Content -Raw lib/ocr.ps1))
+          Write-Host 'helpers parse'

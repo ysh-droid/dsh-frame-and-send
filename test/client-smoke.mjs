@@ -43,7 +43,7 @@ globalThis.window = {
   },
 }
 
-await import(`file:///E:/ai/digital-bounty-dsh-plugin/lib/client.js`)
+await import(new URL('../lib/client.js', import.meta.url).href)
 
 const expected = ['conversation.session.header.actions', 'settings.section', 'settings.plugins.tab']
 const found = registered.map((r) => r.slot)

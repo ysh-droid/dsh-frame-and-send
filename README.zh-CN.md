@@ -16,13 +16,13 @@
 **插件页 URL 安装（推荐）**：
 
 ```
-https://codeload.github.com/YuJunZhiXue/dsh-frame-and-send/tar.gz/refs/heads/main
+https://codeload.github.com/ysh-droid/dsh-frame-and-send/tar.gz/refs/heads/main
 ```
 
 或从仓库本地装：
 
 ```powershell
-git clone https://github.com/YuJunZhiXue/dsh-frame-and-send
+git clone https://github.com/ysh-droid/dsh-frame-and-send
 cd dsh-frame-and-send
 node install.mjs                 # 复制到 profile 并登记 bundle
 node install.mjs --uninstall     # 卸载

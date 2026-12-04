@@ -1,4 +1,4 @@
-﻿const mod = await import('file:///D:/dsh-home/profiles/desktop/node_modules/dsh-frame-and-send/lib/host.js').catch(e => { console.log('IMPORT ERR', e.message); process.exit(1) })
+﻿const mod = await import(new URL('../lib/host.js', import.meta.url).href).catch(e => { console.log('IMPORT ERR', e.message); process.exit(1) })
 const registered = []
 const ctx = {
   logger: () => ({ info: (m) => console.log('info', m), warn: (m) => console.log('warn', m), error: (m) => console.log('error', m), debug: () => {} }),

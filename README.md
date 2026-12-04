@@ -4,7 +4,7 @@
 
 A DeepSeek Harness plugin for Windows that deletes the usual pipeline — screenshot, save, switch window, paste, explain — and leaves one hotkey plus one sentence. The pixels, the window it came from, the UI text around the selection and an offline OCR pass travel with your message, so the agent starts with context instead of asking for it.
 
-[![Install from URL](https://img.shields.io/badge/install-plugin%20manager-ff4d4f)](https://github.com/YuJunZhiXue/dsh-frame-and-send)
+[![Install from URL](https://img.shields.io/badge/install-plugin%20manager-ff4d4f)](https://github.com/ysh-droid/dsh-frame-and-send)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078d4)](#requirements)
 [![Languages](https://img.shields.io/badge/UI-8%20languages-43d67f)](#languages)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -64,7 +64,7 @@ The same page in Chinese. The capture panel and the prompt headings follow the l
 DeepSeek Harness → **插件 / Plugins** → install from URL → paste:
 
 ```
-https://codeload.github.com/YuJunZhiXue/dsh-frame-and-send/tar.gz/refs/heads/main
+https://codeload.github.com/ysh-droid/dsh-frame-and-send/tar.gz/refs/heads/main
 ```
 
 The package ships a `dsh.install` block, so the market and the plugin manager can resolve the tarball, the zip or the git URL directly:
@@ -73,9 +73,9 @@ The package ships a `dsh.install` block, so the market and the plugin manager ca
 "dsh": {
   "install": {
     "preferred": "tarball",
-    "tarball": "https://codeload.github.com/YuJunZhiXue/dsh-frame-and-send/tar.gz/refs/heads/main",
-    "zip": "https://codeload.github.com/YuJunZhiXue/dsh-frame-and-send/zip/refs/heads/main",
-    "git": "https://github.com/YuJunZhiXue/dsh-frame-and-send.git"
+    "tarball": "https://codeload.github.com/ysh-droid/dsh-frame-and-send/tar.gz/refs/heads/main",
+    "zip": "https://codeload.github.com/ysh-droid/dsh-frame-and-send/zip/refs/heads/main",
+    "git": "https://github.com/ysh-droid/dsh-frame-and-send.git"
   }
 }
 ```
@@ -83,7 +83,7 @@ The package ships a `dsh.install` block, so the market and the plugin manager ca
 ### From a clone
 
 ```powershell
-git clone https://github.com/YuJunZhiXue/dsh-frame-and-send
+git clone https://github.com/ysh-droid/dsh-frame-and-send
 cd dsh-frame-and-send
 node install.mjs                  # copy into the profile + register the bundle
 node install.mjs --uninstall      # remove
