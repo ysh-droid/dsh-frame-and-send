@@ -1,8 +1,10 @@
 # Frame & Send · 框选直达
 
-**Frame any part of the screen, type one line, and it is already in the chat.**
+**Stop screenshotting and pasting.**
 
-A DeepSeek Harness plugin for Windows that deletes the usual pipeline — screenshot, save, switch window, paste, explain — and leaves one hotkey plus one sentence. The pixels, the window it came from, the UI text around the selection and an offline OCR pass travel with your message, so the agent starts with context instead of asking for it.
+You don't reach for a screenshot tool, save a file, switch windows, paste it, and then type a paragraph explaining what the other side is supposed to notice. You press `Alt+Shift+B`, drag a box around whatever you are looking at, type one line, press Enter — and the picture is already inside the message, together with the window it came from and the text on it.
+
+A DeepSeek Harness plugin for Windows. The agent sees what you see, the moment you ask.
 
 [![Install from URL](https://img.shields.io/badge/install-plugin%20manager-ff4d4f)](https://github.com/ysh-droid/dsh-frame-and-send)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078d4)](#requirements)
@@ -13,27 +15,23 @@ A DeepSeek Harness plugin for Windows that deletes the usual pipeline — screen
 
 ---
 
-## Why
+## The loop this deletes
 
-Every "look at this" moment costs four context switches: grab a screenshot, save it somewhere, switch back to the chat, paste it, then type the paragraph explaining what the reader should notice. This plugin turns that into:
+Every time you want to show an agent something on your screen, the ritual is the same: open a screenshot tool, drag, save, find the file, switch back, paste, then explain — and if you need a second look, do it all again for the next shot.
 
-```
+| What you do today | What happens here |
+|---|---|
+| take a screenshot | you never open a screenshot tool |
+| save it somewhere | nothing is saved by hand |
+| switch windows, paste | the image is already in the message |
+| retype the context | window title, pid, exe, rect, UI text and OCR ride along |
+| "look again at this other thing" | `Ctrl+T` adds a second shot, `Ctrl+A` annotates it |
+
+The screenshot still exists — you just don't take it. The hotkey does, crops it, reads the text on it, and hands it to the chat as an ordinary user message.
+
+```text
 Alt+Shift+B → drag a box → type one line → Enter
 ```
-
-and the conversation receives a normal user message that already contains:
-
-| Carried along | Why it matters |
-|---|---|
-| the cropped PNG (a real image block) | the model *sees* the pixels — no re-explaining |
-| region size + position | "the dialog in the middle" becomes measurable |
-| foreground window: title, pid, class, exe, rect, url | the agent knows *which* app you were looking at |
-| UI Automation text intersecting the region | text scrolled out of view is still there |
-| offline OCR of the region | works for canvas / video / non-UIA surfaces |
-| other visible windows (Z-order) | disambiguates "the other window" |
-| your one line, verbatim | the task is never translated or rewritten |
-
-Everything is captured locally. OCR is `Windows.Media.Ocr` — no network, no extra model call, no telemetry.
 
 ## Screenshots
 
@@ -284,4 +282,4 @@ powershell -STA -File lib/bounty.ps1 -Hotkeys Ctrl+Alt+F12 -NoMutex -OutDir .\ru
 
 MIT — see [LICENSE](LICENSE). No telemetry; the only network traffic is the model call the harness already makes.
 
-中文说明见 [README.zh-CN.md](README.zh-CN.md).
+中文说明见 [README.zh-CN.md](README.zh-CN.md)。
