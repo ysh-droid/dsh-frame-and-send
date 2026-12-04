@@ -1,6 +1,6 @@
 {
   "name": "dsh-frame-and-send",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": false,
   "description": "Frame & Send: frame any region of the screen, say one line, and it lands in the current DeepSeek Harness chat — no screenshot-paste dance.",
   "license": "MIT",
@@ -58,8 +58,8 @@
     },
     "install": {
       "preferred": "tarball",
-      "tarball": "https://codeload.github.com/ysh-droid/dsh-frame-and-send/tar.gz/refs/heads/main",
-      "zip": "https://codeload.github.com/ysh-droid/dsh-frame-and-send/zip/refs/heads/main",
+      "tarball": "https://codeload.github.com/ysh-droid/dsh-frame-and-send/tar.gz/refs/tags/v0.3.1",
+      "zip": "https://codeload.github.com/ysh-droid/dsh-frame-and-send/zip/refs/tags/v0.3.1",
       "git": "https://github.com/ysh-droid/dsh-frame-and-send.git"
     }
   }

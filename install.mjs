@@ -17,7 +17,7 @@
  *      bundle entry, manual row) so an upgrade cannot load the plugin twice
  */
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { dirname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
@@ -25,6 +25,7 @@ const PACKAGE = 'dsh-frame-and-send'
 const ENTRY_ID = PACKAGE
 const LEGACY_PACKAGES = ['dsh-digital-bounty']
 const TAG = '[frame-and-send]'
+const SKIP_DIRS = new Set(['node_modules', 'test', 'docs', '.git', '.github', 'dist'])
 
 const argv = process.argv.slice(2)
 const uninstall = argv.includes('--uninstall')
@@ -116,18 +117,31 @@ if (uninstall) {
 
 /* ------------------------------------------------------------------ install */
 
+const SAME_DIR = resolve(HERE) === resolve(target)
+
 mkdirSync(modulesDir, { recursive: true })
-if (existsSync(target)) {
-  try { rmSync(target, { recursive: true, force: true }) } catch { /* ignore */ }
-}
-try {
-  cpSync(HERE, target, {
-    recursive: true,
-    filter: (src) => !src.includes(`${HERE}\\test`) && !src.includes(`${HERE}\\node_modules`) && !src.includes(`${HERE}\\docs`) && !src.includes(`${HERE}\\.git`),
-  })
-  console.log(`${TAG} installed to ${target}`)
-} catch (error) {
-  fail(`copy failed: ${String(error?.message ?? error)}`)
+if (!SAME_DIR) {
+  if (existsSync(target)) {
+    try { rmSync(target, { recursive: true, force: true }) } catch { /* ignore */ }
+  }
+  try {
+    cpSync(HERE, target, {
+      recursive: true,
+      filter: (src) => {
+        const rel = relative(HERE, src)
+        if (rel === '') return true
+        const [head] = rel.split(sep)
+        if (SKIP_DIRS.has(head)) return false
+        return !/\.(tgz|zip)$/i.test(rel)
+      },
+    })
+    console.log(`${TAG} installed to ${target}`)
+  } catch (error) {
+    fail(`copy failed: ${String(error?.message ?? error)}`)
+  }
+} else {
+  // Running from the installed package itself: never copy a directory onto itself.
+  console.log(`${TAG} already installed in place (${target}); registering only`)
 }
 
 // The loader JSON.parses the package manifest; a BOM would disable the whole row.
@@ -143,7 +157,12 @@ for (const legacy of LEGACY_PACKAGES) dropPackage(legacy)
 
 const pkg = readJson(profilePkgPath)
 pkg.dependencies = pkg.dependencies ?? {}
-pkg.dependencies[PACKAGE] = `file:${HERE.replace(/\\/g, '/')}`
+if (SAME_DIR) {
+  // The package already lives in the profile: keep whatever dependency string is there.
+  if (!pkg.dependencies[PACKAGE]) pkg.dependencies[PACKAGE] = `file:${HERE.replace(/\\/g, '/')}`
+} else {
+  pkg.dependencies[PACKAGE] = `file:${HERE.replace(/\\/g, '/')}`
+}
 
 pkg.dsh = pkg.dsh ?? {}
 pkg.dsh.profile = pkg.dsh.profile ?? {}

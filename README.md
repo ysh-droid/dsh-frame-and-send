@@ -62,7 +62,7 @@ The same page in Chinese. The capture panel and the prompt headings follow the l
 DeepSeek Harness → **插件 / Plugins** → install from URL → paste:
 
 ```
-https://codeload.github.com/ysh-droid/dsh-frame-and-send/tar.gz/refs/heads/main
+https://codeload.github.com/ysh-droid/dsh-frame-and-send/tar.gz/refs/tags/v0.3.1
 ```
 
 The package ships a `dsh.install` block, so the market and the plugin manager can resolve the tarball, the zip or the git URL directly:
@@ -71,8 +71,8 @@ The package ships a `dsh.install` block, so the market and the plugin manager ca
 "dsh": {
   "install": {
     "preferred": "tarball",
-    "tarball": "https://codeload.github.com/ysh-droid/dsh-frame-and-send/tar.gz/refs/heads/main",
-    "zip": "https://codeload.github.com/ysh-droid/dsh-frame-and-send/zip/refs/heads/main",
+    "tarball": "https://codeload.github.com/ysh-droid/dsh-frame-and-send/tar.gz/refs/tags/v0.3.1",
+    "zip": "https://codeload.github.com/ysh-droid/dsh-frame-and-send/zip/refs/tags/v0.3.1",
     "git": "https://github.com/ysh-droid/dsh-frame-and-send.git"
   }
 }

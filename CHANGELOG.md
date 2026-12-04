@@ -1,6 +1,16 @@
 # Changelog
 
-All notable changes to this plugin. The package id stays `dsh-digital-bounty`; the product name became Frame & Send (框选直达) in 0.2.0.
+All notable changes to this plugin. The package id is `dsh-frame-and-send` since 0.3.0; the product name became Frame & Send (框选直达) in 0.2.0.
+
+## 0.3.1 — 2026-12-05
+
+### Fixed
+- **Installing from inside the profile could delete its own source.** When `install.mjs` runs from the already-installed package, it used to remove the target directory and then copy the package onto itself. It now detects that case and only registers the bundle.
+- The copy filter used hard-coded `\` separators, so `test/`, `docs/`, `node_modules/` and `.git/` were only skipped on Windows-style paths; it now compares path segments and also skips `dist/` and packed archives.
+- `bounty_capture` never opened the overlay: it only waited for a hotkey press, so a call could sit there doing nothing. It now waits for the helper to be ready (up to 10 s) and triggers a capture itself.
+
+### Changed
+- `dsh.install` and the README now point at the **`v0.3.1` tag** instead of `refs/heads/main`, so an install resolves to a reviewed, immutable snapshot.
 
 ## 0.3.0 — 2026-12-04
 

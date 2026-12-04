@@ -19,7 +19,7 @@ Windows 上的 DeepSeek Harness 插件：你看到什么，agent 就看到什么
 **插件页 URL 安装（推荐）**：
 
 ```
-https://codeload.github.com/ysh-droid/dsh-frame-and-send/tar.gz/refs/heads/main
+https://codeload.github.com/ysh-droid/dsh-frame-and-send/tar.gz/refs/tags/v0.3.1
 ```
 
 或从仓库本地装：
