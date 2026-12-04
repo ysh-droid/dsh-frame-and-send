@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.log
+*.tgz
+.DS_Store
+Thumbs.db
+test/out/
+test/runs/
+test/runs2/
+test/runs3/
+test/*.png

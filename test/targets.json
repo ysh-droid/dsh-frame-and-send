@@ -1,0 +1,5 @@
+﻿[
+  {"id": "session-aaaa1111", "title": "开发数字通缉令", "busy": true},
+  {"id": "session-bbbb2222", "title": "查报错", "busy": false},
+  {"id": "session-cccc3333", "title": "TRAE 调试", "busy": false}
+]

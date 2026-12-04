@@ -1,0 +1,24 @@
+# Frame & Send — the single loader row. Defaults only.
+# Anything the user changes lives in %DSH_HOME%\frame-and-send\settings.json
+# and overrides this file.
+- insert:
+    - id: dsh-frame-and-send
+      name: dsh-frame-and-send
+      inject: [ tools ]
+      config:
+        displayName: 框选直达
+        language: zh
+        hotkeys: [Alt+Shift+B]
+        accent: '#ff4d4f'
+        dim: 0.45
+        panelOpacity: 0.96
+        panelWidth: 660
+        panelOffsetY: 12
+        panelMemory: true
+        inputHistory: 10
+        targetMode: new
+        askPath: false
+        ocr: true
+        windowInfo: true
+        windowInfoLimit: 2000
+        attachImage: true
