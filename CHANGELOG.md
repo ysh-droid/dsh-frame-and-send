@@ -2,6 +2,13 @@
 
 All notable changes to this plugin. The package id is `dsh-frame-and-send` since 0.3.0; the product name became Frame & Send (框选直达) in 0.2.0.
 
+## 0.3.2 — 2026-12-05
+
+### Fixed
+- **A `file:` dependency on removable media could stop the whole harness from booting.** `install.mjs` used to write `"dsh-frame-and-send": "file:E:/…"` into the profile, so the profile depended on the drive the checkout lived on. Unplugging that drive (or removing the folder) left the harness unable to resolve a profile dependency — new chats and the agent failed. Installing is now **self-contained**: the copy in `node_modules/` *is* the install and no `file:` dependency is written. `--link` keeps the old behaviour for development.
+- Turning the plugin off no longer leaves a dangling dependency behind; the legacy `dsh-digital-bounty` dependency, bundle entry and folder are removed on install.
+- `test/doctor.mjs` accepts the self-contained layout (and warns when a dependency points at an external path).
+
 ## 0.3.1 — 2026-12-05
 
 ### Fixed

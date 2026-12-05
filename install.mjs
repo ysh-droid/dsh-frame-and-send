@@ -4,16 +4,18 @@
  *
  *   node install.mjs                          # default profile (DSH_PROFILE_DIR)
  *   node install.mjs --profile D:\dsh-home\profiles\desktop
+ *   node install.mjs --link                   # dev: depend on this checkout (file:…) instead of a copy
  *   node install.mjs --legacy-row             # fallback: manual loader row, no bundle entry
  *   node install.mjs --uninstall
  *
  * What it changes (idempotent):
  *   1. copies this package to `<profile>/node_modules/dsh-frame-and-send`
- *   2. declares it in `<profile>/package.json` dependencies
- *   3. adds it to `dsh.profile.bundles` (bundle mode only)
- *   4. removes any manual `- insert:` row for it from `<profile>/cordis.patch.yml`
+ *   2. adds it to `dsh.profile.bundles` (bundle mode only). **No `file:` dependency is
+ *      written by default**: the copy is the install, so unplugging the drive this
+ *      checkout lives on cannot break the profile
+ *   3. removes any manual `- insert:` row for it from `<profile>/cordis.patch.yml`
  *      (the row now comes from the package's own cordis.patch.yml)
- *   5. cleans up the pre-0.3 package id `dsh-digital-bounty` (directory, dependency,
+ *   4. cleans up the pre-0.3 package id `dsh-digital-bounty` (directory, dependency,
  *      bundle entry, manual row) so an upgrade cannot load the plugin twice
  */
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -30,6 +32,7 @@ const SKIP_DIRS = new Set(['node_modules', 'test', 'docs', '.git', '.github', 'd
 const argv = process.argv.slice(2)
 const uninstall = argv.includes('--uninstall')
 const legacyRow = argv.includes('--legacy-row')
+const linkMode = argv.includes('--link')
 const profileFlag = argv.indexOf('--profile')
 const profileDir = profileFlag >= 0 && argv[profileFlag + 1]
   ? resolve(argv[profileFlag + 1])
@@ -157,12 +160,16 @@ for (const legacy of LEGACY_PACKAGES) dropPackage(legacy)
 
 const pkg = readJson(profilePkgPath)
 pkg.dependencies = pkg.dependencies ?? {}
-if (SAME_DIR) {
-  // The package already lives in the profile: keep whatever dependency string is there.
-  if (!pkg.dependencies[PACKAGE]) pkg.dependencies[PACKAGE] = `file:${HERE.replace(/\\/g, '/')}`
-} else {
+// Self-contained by default: the profile keeps a real copy under node_modules and **no**
+// `file:` dependency pointing back at the checkout. A dependency on removable media
+// (E:\...) makes the whole harness fail to boot once that drive is gone.
+if (linkMode) {
   pkg.dependencies[PACKAGE] = `file:${HERE.replace(/\\/g, '/')}`
+  console.log(`${TAG} linked dependency: file:${HERE}`)
+} else {
+  delete pkg.dependencies[PACKAGE]
 }
+for (const legacy of LEGACY_PACKAGES) delete pkg.dependencies[legacy]
 
 pkg.dsh = pkg.dsh ?? {}
 pkg.dsh.profile = pkg.dsh.profile ?? {}
@@ -174,7 +181,7 @@ if (legacyRow) {
   pkg.dsh.profile.bundles = bundles
 }
 writeJson(profilePkgPath, pkg)
-console.log(`${TAG} profile package.json: dependency registered, ${legacyRow ? 'bundle entry skipped (legacy row mode)' : 'added to dsh.profile.bundles'}`)
+console.log(`${TAG} profile package.json: ${linkMode ? `linked file:${HERE}` : 'self-contained copy (no file: dependency)'}, ${legacyRow ? 'bundle entry skipped (legacy row mode)' : 'added to dsh.profile.bundles'}`)
 
 // The package-local patch must carry the insert row — that row is what loads the plugin.
 const pkgPatchPath = join(target, 'cordis.patch.yml')

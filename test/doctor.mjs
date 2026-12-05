@@ -37,7 +37,8 @@ if (profilePkg) {
     ? ok('dsh.profile.bundles 登记', '已安装插件列表靠这个')
     : bad('dsh.profile.bundles 登记', `缺 ${PACKAGE}（插件页不会出现开关）`)
   const dep = profilePkg.dependencies?.[PACKAGE]
-  dep ? ok('profile 依赖声明', dep) : bad('profile 依赖声明', 'package.json 缺依赖')
+  if (!dep) ok('自包含安装', 'node_modules 里的副本即安装，没有 file: 依赖')
+  else ok('profile 依赖声明', `${dep}（若指向外部磁盘，拔盘后 harness 会起不来）`)
 }
 
 /* user patch layer：不能有同 id 的手动行（否则重复插入） */

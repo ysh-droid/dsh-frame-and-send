@@ -62,7 +62,7 @@ The same page in Chinese. The capture panel and the prompt headings follow the l
 DeepSeek Harness → **插件 / Plugins** → install from URL → paste:
 
 ```
-https://codeload.github.com/ysh-droid/dsh-frame-and-send/tar.gz/refs/tags/v0.3.1
+https://codeload.github.com/ysh-droid/dsh-frame-and-send/tar.gz/refs/tags/v0.3.2
 ```
 
 The package ships a `dsh.install` block, so the market and the plugin manager can resolve the tarball, the zip or the git URL directly:
@@ -71,8 +71,8 @@ The package ships a `dsh.install` block, so the market and the plugin manager ca
 "dsh": {
   "install": {
     "preferred": "tarball",
-    "tarball": "https://codeload.github.com/ysh-droid/dsh-frame-and-send/tar.gz/refs/tags/v0.3.1",
-    "zip": "https://codeload.github.com/ysh-droid/dsh-frame-and-send/zip/refs/tags/v0.3.1",
+    "tarball": "https://codeload.github.com/ysh-droid/dsh-frame-and-send/tar.gz/refs/tags/v0.3.2",
+    "zip": "https://codeload.github.com/ysh-droid/dsh-frame-and-send/zip/refs/tags/v0.3.2",
     "git": "https://github.com/ysh-droid/dsh-frame-and-send.git"
   }
 }
@@ -90,6 +90,8 @@ node install.mjs --uninstall      # remove
 Then **restart DeepSeek Harness once** — the bundle list is read at boot. Chat sessions are persisted, so nothing is lost.
 
 `install.mjs` is idempotent and also cleans up the pre-0.3 package id (`dsh-digital-bounty`), so an upgrade cannot load the plugin twice.
+
+The install is **self-contained**: the copy under the profile's `node_modules/` is the install, and no `file:` dependency on this checkout is written. The drive you cloned into — a USB disk, an external SSD — can be unplugged later without breaking the harness. Use `--link` only when you are developing the plugin and want the profile to follow your working copy.
 
 ### Requirements
 
@@ -251,6 +253,7 @@ Full protocol, settings schema and file map: [docs/ARCHITECTURE.md](docs/ARCHITE
 | “Actual hotkey” differs from what I typed | another app owns the combo; the helper fell back. *Test hotkey* proves it |
 | `Enter` did not send | check whether *Ask for working directory* is on (default off) |
 | Panel covers the text | lower panel opacity, drag it, or narrow it |
+| Disabling the plugin, or unplugging the drive the repo lived on, leaves the harness unable to start chats | the profile still holds a `file:` dependency outside the profile. Reinstall with 0.3.2+ (`node install.mjs`): it copies the package in and writes no external dependency |
 | Double helper / hotkey dead after a crash | the helper has a parent watchdog; if a stale one survives, run `重启DSH.cmd` or end the `bounty.ps1` process |
 
 ## Limitations

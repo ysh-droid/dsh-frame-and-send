@@ -19,7 +19,7 @@ Windows 上的 DeepSeek Harness 插件：你看到什么，agent 就看到什么
 **插件页 URL 安装（推荐）**：
 
 ```
-https://codeload.github.com/ysh-droid/dsh-frame-and-send/tar.gz/refs/tags/v0.3.1
+https://codeload.github.com/ysh-droid/dsh-frame-and-send/tar.gz/refs/tags/v0.3.2
 ```
 
 或从仓库本地装：
@@ -32,6 +32,8 @@ node install.mjs --uninstall     # 卸载
 ```
 
 装完 **重启一次 DSH**（bundle 列表只在启动时读，会话不会丢）。
+
+安装是**自包含**的：profile 的 `node_modules/` 里的副本就是安装本体，不会往 profile 写指向当前目录的 `file:` 依赖。所以拔掉 U 盘 / 外置盘、或删掉仓库目录，都不会影响 DSH 启动与新建对话。只有开发插件、想让 profile 跟着工作副本变时才用 `--link`。
 
 ## 四种触发方式
 
